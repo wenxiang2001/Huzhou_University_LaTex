@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{hznu-thesis}[2026/12/11 Huzhou University master thesis template]
+\ProvidesClass{hznu-thesis}[2026/12/27 Huzhou University master thesis template]
 
 % ==============================================================================
 % 1. 引擎检查与基类加载
@@ -456,8 +456,20 @@
   \clearpage
 }
 
-\renewcommand{\frontmatter}{%
+\newcommand{\hznu@cleartooddpage}{%
   \clearpage
+  \if@twoside
+    \ifodd\c@page\else
+      \hbox{}%
+      \thispagestyle{empty}%
+      \newpage
+      \if@twocolumn\hbox{}\newpage\fi
+    \fi
+  \fi
+}
+
+\renewcommand{\frontmatter}{%
+  \hznu@cleartooddpage
   \@mainmatterfalse
   \pagenumbering{Roman}%
   \pagestyle{hznu@front}%
@@ -465,7 +477,7 @@
 }
 
 \renewcommand{\mainmatter}{%
-  \clearpage
+  \hznu@cleartooddpage
   \@mainmattertrue
   \pagenumbering{arabic}%
   \pagestyle{hznu@main}%
@@ -540,7 +552,8 @@
       \end{tabular}}
     \end{center}
   \end{titlepage}
-  \hznu@blankpage
+  \setcounter{page}{2}%
+  \hznu@cleartooddpage
 }
 
 \newcommand{\makedeclaration}{%
@@ -578,7 +591,7 @@
 
   \noindent\makebox[0.48\textwidth][l]{\textbf{签字日期：}\quad 年\quad 月\quad 日}
   \makebox[0.48\textwidth][l]{\textbf{签字日期：}\quad 年\quad 月\quad 日}
-  \hznu@blankpage
+  \hznu@cleartooddpage
 }
 
 \newcommand{\hznu@frontchapter}[1]{%
@@ -618,18 +631,18 @@
   \setlength{\LTpre}{0pt}%
   \setlength{\LTpost}{0pt}%
   \begin{longtable}{%
-    @{\hspace{0.8em}}%
-    >{\centering\arraybackslash\hznutimes}p{0.16\textwidth}%
-    >{\centering\arraybackslash\hznutimes}p{0.46\textwidth}%
-    >{\centering\arraybackslash\songti}p{0.24\textwidth}%
-    @{\hspace{0.8em}}%
+    @{\hspace{0.6em}}%
+    >{\raggedright\arraybackslash\hznutimes}p{0.14\textwidth}%
+    >{\raggedright\arraybackslash\hznutimes}p{0.47\textwidth}%
+    >{\raggedright\arraybackslash\songti}p{0.29\textwidth}%
+    @{\hspace{0.6em}}%
   }
   \toprule
-  {\songticu\zihao{-4}缩略词} & {\songticu\zihao{-4}英文全称} & {\songticu\zihao{-4}中文全称}\\
+  \multicolumn{1}{@{\hspace{0.6em}}c}{{\songticu\zihao{-4}缩略词}} & \multicolumn{1}{c}{{\songticu\zihao{-4}英文全称}} & \multicolumn{1}{c@{\hspace{0.6em}}}{{\songticu\zihao{-4}中文全称}}\\
   \midrule
   \endfirsthead
   \toprule
-  {\songticu\zihao{-4}缩略词} & {\songticu\zihao{-4}英文全称} & {\songticu\zihao{-4}中文全称}\\
+  \multicolumn{1}{@{\hspace{0.6em}}c}{{\songticu\zihao{-4}缩略词}} & \multicolumn{1}{c}{{\songticu\zihao{-4}英文全称}} & \multicolumn{1}{c@{\hspace{0.6em}}}{{\songticu\zihao{-4}中文全称}}\\
   \midrule
   \endhead
   \bottomrule
@@ -690,6 +703,7 @@
   \markboth{致\quad 谢}{致\quad 谢}%
 }
 
+\renewcommand{\bibnumfmt}[1]{[#1]\hspace{0pt plus 1fill}}
 \renewcommand{\bibfont}{%
   \hznutimes\songti\zihao{-4}\setstretch{\hznulinefactor}%
   \spaceskip=0.25em plus 0.2em minus 0.08em\relax

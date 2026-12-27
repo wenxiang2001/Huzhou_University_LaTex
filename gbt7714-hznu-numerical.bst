@@ -1104,7 +1104,7 @@ FUNCTION {format.mark}
       'entry.mark :=
       space.before.mark
         { " " }
-        { "\allowbreak" }
+        { "\nobreak" }
       if$
       "[" * entry.mark * "]" *
     }
@@ -1430,7 +1430,7 @@ FUNCTION {format.journal.volume}
 
 FUNCTION {format.journal.number}
 { number empty$ not
-    { "\allowbreak (" number * ")" * }
+    { "\nobreak(" number * ")" * }
     { "" }
   if$
 }
