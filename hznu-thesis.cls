@@ -615,7 +615,7 @@
 }
 
 \newcommand{\enkeywords}[1]{%
-  \par\vspace{1em}{\hznutimes\noindent\hspace*{2em}{\bfseries Key Words: }#1\par}%
+  \par\vspace{1em}{\hznutimes\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\emergencystretch}{3em}\noindent\hspace*{2em}{\bfseries Key Words: }#1\par}%
 }
 
 % 缩略词表：小四宋体/Times，单倍行距，行高约 0.85cm（14.4pt * 1.67 ≈ 24.05pt ≈ 0.85cm）
